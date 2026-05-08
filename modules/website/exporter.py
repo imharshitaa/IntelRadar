@@ -31,13 +31,14 @@ class WebsiteLeadExporter:
 
     def save_csv(self, results: list[dict[str, Any]], path: Path) -> None:
         fieldnames = [
-            "company_name",
-            "industry",
+            "target_name",
+            "target_type",
+            "platform",
             "target_persona",
-            "target_platform",
-            "use_case",
+            "relevance_reason",
             "pain_point",
-            "pitch",
+            "pitch_angle",
+            "outreach_hook",
         ]
         with path.open("w", newline="", encoding="utf-8") as file_obj:
             writer = csv.DictWriter(file_obj, fieldnames=fieldnames)
@@ -49,20 +50,19 @@ class WebsiteLeadExporter:
 
     def _rows(self, company: dict[str, Any]) -> list[dict[str, str]]:
         rows = []
-        segments = company.get("lead_segments") or [None]
-        for segment in segments:
-            segment = segment or {}
-            platforms = segment.get("target_platforms") or [""]
-            for platform in platforms:
-                rows.append(
-                    {
-                        "company_name": str(company.get("company_name", "")),
-                        "industry": str(company.get("industry", "")),
-                        "target_persona": str(segment.get("target_persona", "")),
-                        "target_platform": str(platform),
-                        "use_case": str(segment.get("use_case", "")),
-                        "pain_point": str(segment.get("pain_point", "")),
-                        "pitch": str(segment.get("outreach_message", "")),
-                    }
-                )
+        targets = company.get("lead_targets") or company.get("lead_segments") or [None]
+        for target in targets:
+            target = target or {}
+            rows.append(
+                {
+                    "target_name": str(target.get("target_name", "")),
+                    "target_type": str(target.get("target_type", "")),
+                    "platform": str(target.get("platform", "")),
+                    "target_persona": str(target.get("target_persona", "")),
+                    "relevance_reason": str(target.get("relevance_reason", "")),
+                    "pain_point": str(target.get("pain_point", "")),
+                    "pitch_angle": str(target.get("pitch_angle", "")),
+                    "outreach_hook": str(target.get("outreach_hook", "")),
+                }
+            )
         return rows

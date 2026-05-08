@@ -5,6 +5,7 @@ import logging
 import sys
 from pathlib import Path
 
+from core.agent import IntelRadarAgent
 from modules.instagram.analyzer import InstagramAnalyzer
 from modules.instagram.collector import InstagramCollector
 from modules.instagram.exporter import InstagramExporter
@@ -60,10 +61,19 @@ def run_instagram(args: argparse.Namespace) -> int:
             results.append(
                 {
                     "handle": "",
-                    "category": "irrelevant",
-                    "followers": "",
-                    "events": [],
+                    "page_type": "unknown",
+                    "audience_type": "unknown",
+                    "event_activity_level": "none",
+                    "sales_fit_score": 0,
+                    "possible_pain_points": [],
+                    "best_pitch_angle": "",
+                    "recommended_service": "",
                     "summary": f"Failed to process profile: {exc}",
+                    "event_frequency": "none",
+                    "monetization_type": "unknown",
+                    "collaboration_signals": [],
+                    "business_maturity": "unknown",
+                    "personalized_outreach_hook": "",
                     "source_url": url,
                     "error": str(exc),
                 }
@@ -105,7 +115,9 @@ def run_website(args: argparse.Namespace) -> int:
                     "industry": "",
                     "product_category": "",
                     "icp": "",
+                    "lead_targets": [],
                     "lead_segments": [],
+                    "target_count": 0,
                     "use_cases": [],
                     "pain_points": [],
                     "summary": f"Failed to process website: {exc}",
@@ -124,6 +136,22 @@ def run_website(args: argparse.Namespace) -> int:
     exporter.save(results, csv_path, json_path)
     logging.info("Saved CSV: %s", csv_path)
     logging.info("Saved JSON: %s", json_path)
+    return 0
+
+
+def run_agent(args: argparse.Namespace) -> int:
+    agent = IntelRadarAgent(memory_path=args.memory, output_dir=Path(args.output).parent)
+    result = agent.run(
+        goal=args.goal,
+        max_iterations=args.max_iterations,
+        quality_threshold=args.quality_threshold,
+        output=args.output,
+    )
+    logging.info("Agent accepted %s/%s leads", result["accepted_count"], result["target_count"])
+    logging.info("Saved CSV: %s", result["csv_path"])
+    logging.info("Saved JSON: %s", result["json_path"])
+    for summary in result["iterations"]:
+        logging.info("Agent summary: %s", summary)
     return 0
 
 
@@ -212,6 +240,39 @@ def build_parser() -> argparse.ArgumentParser:
         help="OpenAI model name. Defaults to OPENAI_MODEL or gpt-4.1-mini.",
     )
     website.set_defaults(func=run_website)
+
+    agent = subparsers.add_parser(
+        "agent",
+        help="Run IntelRadar as a goal-driven sales intelligence agent",
+    )
+    agent.add_argument(
+        "--goal",
+        required=True,
+        help='High-level goal, e.g. "Find 50 sales leads for Growezy"',
+    )
+    agent.add_argument(
+        "--output",
+        default="outputs/agent_leads.csv",
+        help="Agent lead CSV output path. JSON is written beside it.",
+    )
+    agent.add_argument(
+        "--memory",
+        default="memory/intelradar.db",
+        help="SQLite memory database path.",
+    )
+    agent.add_argument(
+        "--max-iterations",
+        type=int,
+        default=3,
+        help="Maximum PLAN-ACT-ANALYZE-REFLECT iterations.",
+    )
+    agent.add_argument(
+        "--quality-threshold",
+        type=int,
+        default=65,
+        help="Minimum quality score for accepted leads.",
+    )
+    agent.set_defaults(func=run_agent)
     return parser
 
 

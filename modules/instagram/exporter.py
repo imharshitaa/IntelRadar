@@ -36,40 +36,46 @@ class InstagramExporter:
     def save_csv(self, results: list[dict[str, Any]], path: Path) -> None:
         fieldnames = [
             "handle",
-            "category",
-            "followers",
+            "page_type",
+            "audience_type",
+            "event_activity_level",
+            "sales_fit_score",
+            "possible_pain_points",
+            "best_pitch_angle",
+            "recommended_service",
+            "personalized_outreach_hook",
+            "event_frequency",
+            "monetization_type",
+            "business_maturity",
+            "collaboration_signals",
             "summary",
-            "event_title",
-            "event_type",
-            "event_description",
-            "event_date",
-            "event_link",
-            "event_confidence",
         ]
         with path.open("w", newline="", encoding="utf-8") as file_obj:
             writer = csv.DictWriter(file_obj, fieldnames=fieldnames)
             writer.writeheader()
             for profile in results:
-                events = profile.get("events") or [None]
-                for event in events:
-                    writer.writerow(self._csv_row(profile, event))
+                writer.writerow(self._csv_row(profile))
         LOGGER.debug("Wrote CSV results to %s", path)
 
-    def _csv_row(
-        self,
-        profile: dict[str, Any],
-        event: dict[str, Any] | None,
-    ) -> dict[str, Any]:
-        event = event or {}
+    def _csv_row(self, profile: dict[str, Any]) -> dict[str, Any]:
         return {
             "handle": profile.get("handle", ""),
-            "category": profile.get("category", ""),
-            "followers": profile.get("followers", ""),
+            "page_type": profile.get("page_type", ""),
+            "audience_type": profile.get("audience_type", ""),
+            "event_activity_level": profile.get("event_activity_level", ""),
+            "sales_fit_score": profile.get("sales_fit_score", ""),
+            "possible_pain_points": self._join(profile.get("possible_pain_points")),
+            "best_pitch_angle": profile.get("best_pitch_angle", ""),
+            "recommended_service": profile.get("recommended_service", ""),
+            "personalized_outreach_hook": profile.get("personalized_outreach_hook", ""),
+            "event_frequency": profile.get("event_frequency", ""),
+            "monetization_type": profile.get("monetization_type", ""),
+            "business_maturity": profile.get("business_maturity", ""),
+            "collaboration_signals": self._join(profile.get("collaboration_signals")),
             "summary": profile.get("summary", ""),
-            "event_title": event.get("title", ""),
-            "event_type": event.get("type", ""),
-            "event_description": event.get("description", ""),
-            "event_date": event.get("date", ""),
-            "event_link": event.get("link", ""),
-            "event_confidence": event.get("confidence", ""),
         }
+
+    def _join(self, value: Any) -> str:
+        if not isinstance(value, list):
+            return ""
+        return " | ".join(str(item) for item in value if str(item).strip())

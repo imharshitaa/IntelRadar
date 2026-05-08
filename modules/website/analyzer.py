@@ -22,7 +22,7 @@ INDUSTRY_HINTS = {
 
 
 class WebsiteAnalyzer:
-    """Infer company positioning, ICP, use cases, and pains from website text."""
+    """Infer company positioning, ICP expansion, and lead discovery strategy."""
 
     def __init__(self, model: str | None = None) -> None:
         self.model = model or os.getenv("OPENAI_MODEL", "gpt-4.1-mini")
@@ -46,15 +46,18 @@ class WebsiteAnalyzer:
                     "role": "system",
                     "content": (
                         "You analyze company websites for B2B sales lead discovery. "
-                        "Be concrete, avoid generic personas, ignore site chrome/legal text, "
-                        "and return only JSON matching the schema."
+                        "Be concrete, avoid generic personas, infer monetization and "
+                        "real discovery paths, ignore site chrome/legal text, and return "
+                        "only JSON matching the schema."
                     ),
                 },
                 {
                     "role": "user",
                     "content": (
-                        "Identify the company industry, product category, ICP, target roles, "
-                        "target company types, use cases, and pain points solved.\n\n"
+                        "Identify the company product, industry, business model, use cases, "
+                        "customer pain points, monetization, target industries, communities, "
+                        "business types, personas, discovery paths, hashtags, and "
+                        "platform-specific search queries.\n\n"
                         f"{self._context(website)}"
                     ),
                 },
@@ -75,21 +78,32 @@ class WebsiteAnalyzer:
         industry = self._infer_industry(text)
         roles = self._target_roles(text, industry)
         company_types = self._target_company_types(text, industry)
+        target_industries = self._target_industries(text, industry)
+        target_communities = self._target_communities(text, industry)
         use_cases = website.use_cases or self._fallback_use_cases(text, industry)
         pain_points = self._pain_points(text, industry)
         product_category = self._product_category(text, industry)
+        business_model = self._business_model(text, product_category)
         return self._normalize(
             {
                 "company_name": website.company_name,
                 "website": website.base_url,
                 "industry": industry,
                 "product_category": product_category,
+                "business_model": business_model,
+                "monetization": self._monetization(text, business_model),
                 "icp": self._icp(roles, company_types, product_category),
+                "target_industries": target_industries,
+                "target_communities": target_communities,
                 "target_roles": roles,
                 "target_company_types": company_types,
+                "target_personas": roles,
                 "use_cases": use_cases,
                 "pain_points": pain_points,
                 "keywords": website.keywords,
+                "hashtags": self._hashtags(website.keywords, industry),
+                "discovery_paths": self._discovery_paths(industry, target_communities, company_types),
+                "platform_queries": self._platform_queries(roles, company_types, use_cases, website.keywords),
                 "summary": website.description,
             },
             website,
@@ -104,12 +118,20 @@ class WebsiteAnalyzer:
                 "website": {"type": "string"},
                 "industry": {"type": "string"},
                 "product_category": {"type": "string"},
+                "business_model": {"type": "string"},
+                "monetization": {"type": "string"},
                 "icp": {"type": "string"},
+                "target_industries": {"type": "array", "items": {"type": "string"}},
+                "target_communities": {"type": "array", "items": {"type": "string"}},
                 "target_roles": {"type": "array", "items": {"type": "string"}},
                 "target_company_types": {"type": "array", "items": {"type": "string"}},
+                "target_personas": {"type": "array", "items": {"type": "string"}},
                 "use_cases": {"type": "array", "items": {"type": "string"}},
                 "pain_points": {"type": "array", "items": {"type": "string"}},
                 "keywords": {"type": "array", "items": {"type": "string"}},
+                "hashtags": {"type": "array", "items": {"type": "string"}},
+                "discovery_paths": {"type": "array", "items": {"type": "string"}},
+                "platform_queries": {"type": "array", "items": {"type": "string"}},
                 "summary": {"type": "string"},
             },
             "required": [
@@ -117,12 +139,20 @@ class WebsiteAnalyzer:
                 "website",
                 "industry",
                 "product_category",
+                "business_model",
+                "monetization",
                 "icp",
+                "target_industries",
+                "target_communities",
                 "target_roles",
                 "target_company_types",
+                "target_personas",
                 "use_cases",
                 "pain_points",
                 "keywords",
+                "hashtags",
+                "discovery_paths",
+                "platform_queries",
                 "summary",
             ],
         }
@@ -133,12 +163,20 @@ class WebsiteAnalyzer:
             "website": str(result.get("website") or website.base_url).strip(),
             "industry": str(result.get("industry") or "General B2B").strip(),
             "product_category": str(result.get("product_category") or "Business Software").strip(),
+            "business_model": str(result.get("business_model") or "B2B software").strip(),
+            "monetization": str(result.get("monetization") or "subscription or service revenue").strip(),
             "icp": str(result.get("icp") or "").strip(),
+            "target_industries": self._clean_list(result.get("target_industries"), 12),
+            "target_communities": self._clean_list(result.get("target_communities"), 16),
             "target_roles": self._clean_list(result.get("target_roles"), 8),
             "target_company_types": self._clean_list(result.get("target_company_types"), 8),
+            "target_personas": self._clean_list(result.get("target_personas") or result.get("target_roles"), 12),
             "use_cases": self._clean_list(result.get("use_cases"), 10),
             "pain_points": self._clean_list(result.get("pain_points"), 10),
             "keywords": self._clean_list(result.get("keywords") or website.keywords, 20),
+            "hashtags": self._clean_list(result.get("hashtags"), 20),
+            "discovery_paths": self._clean_list(result.get("discovery_paths"), 20),
+            "platform_queries": self._clean_list(result.get("platform_queries"), 40),
             "summary": str(result.get("summary") or website.description).strip(),
         }
 
@@ -220,6 +258,50 @@ class WebsiteAnalyzer:
             types.extend(["DTC Brands", "Online Stores"])
         return self._dedupe(types)[:6]
 
+    def _target_industries(self, text: str, industry: str) -> list[str]:
+        if industry == "Event SaaS":
+            return [
+                "Events",
+                "Creator Economy",
+                "Education",
+                "Communities",
+                "Marketing",
+                "Coworking",
+                "Professional Associations",
+            ]
+        if industry == "Marketing Tech":
+            return ["SaaS", "Agencies", "E-commerce", "Creator Economy", "Local Services"]
+        if industry == "HR Tech":
+            return ["Technology", "Recruiting", "Professional Services", "Startups", "Enterprises"]
+        if industry == "EdTech":
+            return ["Education", "Coaching", "Creator Economy", "Corporate Training", "Communities"]
+        return [industry, "Startups", "Agencies", "Communities", "Professional Services"]
+
+    def _target_communities(self, text: str, industry: str) -> list[str]:
+        base = [
+            "startup founder communities",
+            "local business networks",
+            "LinkedIn professional groups",
+            "Instagram niche communities",
+            "agency owner communities",
+        ]
+        if industry == "Event SaaS":
+            base = [
+                "Instagram event communities",
+                "creator workshop communities",
+                "community manager groups",
+                "startup meetup organizers",
+                "college club organizers",
+                "women founder circles",
+                "marketing meetup groups",
+                "wellness retreat communities",
+            ]
+        elif industry == "EdTech":
+            base.extend(["course creator communities", "student clubs", "trainer networks"])
+        elif industry == "Marketing Tech":
+            base.extend(["growth marketer communities", "DTC founder groups", "content creator communities"])
+        return self._dedupe(base)
+
     def _fallback_use_cases(self, text: str, industry: str) -> list[str]:
         if industry == "Event SaaS":
             return ["Event registration", "Attendee management", "Workshop bookings"]
@@ -228,6 +310,26 @@ class WebsiteAnalyzer:
         if industry == "HR Tech":
             return ["Hiring workflows", "Employee operations", "Talent management"]
         return ["Workflow management", "Customer acquisition", "Operational efficiency"]
+
+    def _business_model(self, text: str, product_category: str) -> str:
+        if self._has_phrase(text, "agency") or self._has_phrase(text, "done for you"):
+            return "service or agency"
+        if self._has_phrase(text, "subscription") or self._has_phrase(text, "pricing"):
+            return "subscription software"
+        if self._has_phrase(text, "marketplace"):
+            return "marketplace"
+        if "SaaS" in product_category or self._has_phrase(text, "platform"):
+            return "B2B SaaS"
+        return "B2B product or service"
+
+    def _monetization(self, text: str, business_model: str) -> str:
+        if self._has_phrase(text, "ticket") or self._has_phrase(text, "payment"):
+            return "transaction fees or paid plans"
+        if self._has_phrase(text, "pricing") or self._has_phrase(text, "subscription"):
+            return "subscription plans"
+        if "agency" in business_model:
+            return "service retainers"
+        return "paid product plans or services"
 
     def _pain_points(self, text: str, industry: str) -> list[str]:
         pains = []
@@ -252,6 +354,57 @@ class WebsiteAnalyzer:
 
     def _icp(self, roles: list[str], company_types: list[str], product_category: str) -> str:
         return f"{', '.join(roles[:3])} at {', '.join(company_types[:3])} needing {product_category.lower()}."
+
+    def _hashtags(self, keywords: list[str], industry: str) -> list[str]:
+        base = [keyword.replace(" ", "").replace("-", "") for keyword in keywords[:10]]
+        extras = {
+            "Event SaaS": ["eventprofs", "workshop", "communitymanager", "meetup", "eventplanner"],
+            "Marketing Tech": ["growthmarketing", "digitalmarketing", "contentmarketing", "dtc"],
+            "EdTech": ["coursecreator", "onlinelearning", "trainers", "edtech"],
+            "HR Tech": ["hrtech", "recruiting", "peopleops", "talent"],
+        }.get(industry, ["startup", "founders", "smallbusiness", "saas"])
+        return [f"#{tag.lower()}" for tag in self._dedupe([*base, *extras]) if tag][:20]
+
+    def _discovery_paths(
+        self,
+        industry: str,
+        communities: list[str],
+        company_types: list[str],
+    ) -> list[str]:
+        paths = [
+            "Search Instagram bios and hashtags for niche communities with recurring events",
+            "Search LinkedIn groups for active operators discussing the pain point",
+            "Review local startup ecosystem directories and meetup pages",
+            "Find agencies serving the same buyer and pitch service partnerships",
+            "Search event directories for organizers using manual registration links",
+            "Review creator communities on Instagram, YouTube, and newsletters",
+        ]
+        if industry == "Event SaaS":
+            paths.extend(
+                [
+                    "Search Instagram for workshop hosts using 'DM to join' or 'link in bio'",
+                    "Search college clubs and community pages announcing paid events",
+                    "Find coworking spaces and founder circles hosting recurring sessions",
+                ]
+            )
+        return self._dedupe([*paths, *[f"Explore {item}" for item in communities + company_types]])[:20]
+
+    def _platform_queries(
+        self,
+        roles: list[str],
+        company_types: list[str],
+        use_cases: list[str],
+        keywords: list[str],
+    ) -> list[str]:
+        queries = []
+        for role in roles[:5]:
+            for use_case in use_cases[:3]:
+                queries.append(f'LinkedIn: "{role}" "{use_case}"')
+                queries.append(f'Instagram: "{use_case}" "link in bio"')
+        for company_type in company_types[:5]:
+            queries.append(f'LinkedIn: "{company_type}" "{keywords[0] if keywords else "software"}"')
+            queries.append(f'Google: site:instagram.com "{company_type}" "{use_cases[0] if use_cases else "community"}"')
+        return self._dedupe(queries)[:40]
 
     def _clean_list(self, value: Any, limit: int) -> list[str]:
         if not isinstance(value, list):

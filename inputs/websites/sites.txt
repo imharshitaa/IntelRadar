@@ -1,4 +1,2 @@
-# Add company website URLs, one per line.
-# Examples:
-# https://example.com
-# growezy.com
+https://growezy.club/
+
