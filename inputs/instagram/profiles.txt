@@ -1,0 +1,4 @@
+# Add Instagram profile URLs or handles, one per line.
+# Examples:
+# https://www.instagram.com/example/
+# @another_profile
