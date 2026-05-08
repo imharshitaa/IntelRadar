@@ -150,6 +150,14 @@ def run_agent(args: argparse.Namespace) -> int:
     logging.info("Agent accepted %s/%s leads", result["accepted_count"], result["target_count"])
     logging.info("Saved CSV: %s", result["csv_path"])
     logging.info("Saved JSON: %s", result["json_path"])
+    stats = result.get("statistics", {})
+    if stats:
+        logging.info(
+            "Agent stats: avg_quality=%s export_rate=%s%% platforms=%s",
+            stats.get("average_quality_score"),
+            stats.get("export_rate_percent"),
+            stats.get("platform_breakdown"),
+        )
     for summary in result["iterations"]:
         logging.info("Agent summary: %s", summary)
     return 0

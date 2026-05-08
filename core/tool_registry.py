@@ -21,8 +21,8 @@ class ToolRegistry:
         self.instagram_analyzer = InstagramAnalyzer()
         self.website_collector = WebsiteCollector()
         self.website_analyzer = WebsiteAnalyzer()
-        self.website_lead_generator = WebsiteLeadGenerator()
-        self.leadfinder = LeadFinder()
+        self.website_lead_generator = WebsiteLeadGenerator(min_targets=200)
+        self.leadfinder = LeadFinder(min_targets=200)
         self.pitch_generator = PitchGenerator()
         self.website_exporter = WebsiteLeadExporter()
         self.tools: dict[str, Callable[..., Any]] = {
@@ -46,17 +46,35 @@ class ToolRegistry:
         if url:
             snapshot = self.website_collector.collect(url)
         else:
-            name = company_name or "Target Company"
-            snapshot = WebsiteSnapshot(
-                base_url="",
-                company_name=name,
-                description=f"{name} sales intelligence target inferred from the user goal.",
-                product_details="Goal-derived product context",
-                target_audience="Communities, creators, startups, and operators",
-                use_cases=["Lead discovery", "Sales outreach", "Community targeting"],
-                keywords=[name, "sales", "leads", "communities"],
-            )
+            snapshot = self._fallback_snapshot(company_name or "Target Company")
         return self.website_analyzer.analyze(snapshot)
+
+    def _fallback_snapshot(self, company_name: str) -> WebsiteSnapshot:
+        if company_name.lower() == "growezy":
+            return WebsiteSnapshot(
+                base_url="https://growezy.club/",
+                company_name="Growezy",
+                description=(
+                    "Event and community SaaS for creators, communities, and organizers "
+                    "to manage registrations, bookings, attendees, and event operations."
+                ),
+                product_details=(
+                    "Platform for event registration, workshop bookings, ticketing, "
+                    "attendee coordination, lead capture, and community event workflows."
+                ),
+                target_audience="Community managers, creators, founders, workshop hosts, and event organizers.",
+                use_cases=["Event registration", "Workshop bookings", "Attendee management", "Ticketing"],
+                keywords=["event", "registration", "workshop", "community", "tickets", "attendees"],
+            )
+        return WebsiteSnapshot(
+            base_url="",
+            company_name=company_name,
+            description=f"{company_name} sales intelligence target inferred from the user goal.",
+            product_details="Goal-derived product context",
+            target_audience="Communities, creators, startups, and operators",
+            use_cases=["Lead discovery", "Sales outreach", "Community targeting"],
+            keywords=[company_name, "sales", "leads", "communities"],
+        )
 
     def find_leads_from_website(self, analysis: dict[str, Any]) -> list[dict[str, Any]]:
         return self.website_lead_generator.generate(analysis).get("lead_targets", [])

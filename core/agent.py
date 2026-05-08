@@ -44,16 +44,19 @@ class IntelRadarAgent:
         rejected: list[dict[str, Any]] = []
         context: dict[str, Any] = {"target_company": plan.target_company}
         iteration_summaries = []
+        total_candidates_evaluated = 0
+        qualified_not_exported = 0
 
         for iteration in range(1, plan.max_iterations + 1):
             LOGGER.info("Agent iteration %s/%s", iteration, plan.max_iterations)
             candidates, context = self._act(plan, context, iteration)
             analyzed = self._analyze_candidates(candidates, plan, context)
+            total_candidates_evaluated += len(analyzed)
             new_accepted, new_rejected = self._filter_new(analyzed, plan)
             remaining_capacity = max(0, plan.target_count - len(accepted))
             overflow = new_accepted[remaining_capacity:]
+            qualified_not_exported += len(overflow)
             new_accepted = new_accepted[:remaining_capacity]
-            new_rejected.extend(overflow)
             accepted.extend(new_accepted)
             rejected.extend(new_rejected)
             self._remember(plan, new_accepted, new_rejected, context)
@@ -75,6 +78,12 @@ class IntelRadarAgent:
             "lead_targets": accepted,
             "rejected_count": len(rejected),
             "iterations": iteration_summaries,
+            "statistics": self._statistics(
+                accepted,
+                rejected,
+                total_candidates_evaluated,
+                qualified_not_exported,
+            ),
         }
         self.registry.call("exporter.website_targets", results=[payload], csv_path=csv_path, json_path=json_path)
         self.memory.save_run(goal, self._final_summary(plan, accepted, rejected), payload)
@@ -86,6 +95,7 @@ class IntelRadarAgent:
             "csv_path": str(csv_path),
             "json_path": str(json_path),
             "iterations": iteration_summaries,
+            "statistics": payload["statistics"],
             "leads": accepted,
         }
 
@@ -220,6 +230,45 @@ class IntelRadarAgent:
             f"Found {len(accepted)} accepted leads for '{plan.goal}' "
             f"with {len(rejected)} rejected candidates."
         )
+
+    def _statistics(
+        self,
+        accepted: list[dict[str, Any]],
+        rejected: list[dict[str, Any]],
+        total_candidates_evaluated: int,
+        qualified_not_exported: int,
+    ) -> dict[str, Any]:
+        return {
+            "accepted_count": len(accepted),
+            "quality_rejected_count": len(rejected),
+            "qualified_not_exported_count": qualified_not_exported,
+            "total_candidates_evaluated": total_candidates_evaluated,
+            "export_rate_percent": self._percent(len(accepted), total_candidates_evaluated),
+            "average_quality_score": self._average(accepted, "quality_score"),
+            "average_relevance_score": self._average(accepted, "relevance_score"),
+            "average_sales_fit_score": self._average(accepted, "sales_fit_score"),
+            "average_conversion_likelihood": self._average(accepted, "conversion_likelihood"),
+            "platform_breakdown": self._count_by(accepted, "platform"),
+            "target_type_breakdown": self._count_by(accepted, "target_type"),
+            "persona_breakdown": self._count_by(accepted, "target_persona"),
+            "validation_breakdown": self._count_by(accepted, "validation_status"),
+            "top_quality_score": max([int(lead.get("quality_score") or 0) for lead in accepted] or [0]),
+            "lowest_accepted_quality_score": min([int(lead.get("quality_score") or 0) for lead in accepted] or [0]),
+        }
+
+    def _average(self, leads: list[dict[str, Any]], key: str) -> int:
+        values = [int(lead.get(key) or 0) for lead in leads]
+        return round(sum(values) / len(values)) if values else 0
+
+    def _percent(self, numerator: int, denominator: int) -> int:
+        return round((numerator / denominator) * 100) if denominator else 0
+
+    def _count_by(self, leads: list[dict[str, Any]], key: str) -> dict[str, int]:
+        counts: dict[str, int] = {}
+        for lead in leads:
+            value = str(lead.get(key) or "unknown")
+            counts[value] = counts.get(value, 0) + 1
+        return dict(sorted(counts.items(), key=lambda item: item[1], reverse=True))
 
     def _plan_dict(self, plan: AgentPlan) -> dict[str, Any]:
         return {

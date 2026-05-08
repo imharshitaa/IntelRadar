@@ -69,6 +69,12 @@ It accepts a high-level goal, plans the required work, chooses tools from the
 tool registry, generates candidate leads, evaluates quality, rejects weak leads,
 generates pitches, updates memory, and exports accepted leads.
 
+Lead targets are discovery-backed rather than invented company names. The agent
+generates real platform URLs and queries such as Instagram hashtag pages,
+LinkedIn search URLs, Meetup searches, Eventbrite searches, and Google discovery
+queries. SQLite memory prevents already accepted or rejected leads from being
+returned again for the same goal, so repeated runs can produce fresh targets.
+
 ### Agent Commands
 
 Find sales leads for a company:
@@ -143,6 +149,27 @@ CSV fields:
 - `pain_point`
 - `pitch_angle`
 - `outreach_hook`
+- `source_url`
+- `discovery_query`
+- `validation_status`
+- `relevance_score`
+- `sales_fit_score`
+- `conversion_likelihood`
+- `quality_score`
+- `evaluation_reason`
+
+The JSON output also includes `statistics`:
+
+- accepted and rejected counts
+- total evaluated candidates
+- export rate
+- quality rejected count
+- qualified candidates not exported yet
+- average quality, relevance, sales fit, and conversion scores
+- platform breakdown
+- target type breakdown
+- persona breakdown
+- validation status breakdown
 
 ## Instagram Intelligence
 
@@ -326,6 +353,8 @@ CSV fields:
   - likelihood of conversion
 - Rejects weak leads automatically.
 - Generates pitch angles, outreach hooks, and outreach messages.
+- Generates source URLs and discovery queries instead of unverifiable fake leads.
+- Produces statistics for quality, platform mix, target type mix, and acceptance rate.
 - Exports CSV and JSON files for sales teams.
 
 ## Module Reference

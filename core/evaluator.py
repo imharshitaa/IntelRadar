@@ -53,10 +53,12 @@ class LeadEvaluator:
     def _conversion_likelihood(self, lead: dict[str, Any]) -> int:
         score = 40
         platform = str(lead.get("platform") or "").lower()
-        if platform in {"instagram", "linkedin", "events", "github", "youtube"}:
+        if platform in {"instagram", "linkedin", "events", "github", "youtube", "meetup", "eventbrite", "google"}:
             score += 20
         if lead.get("outreach_hook"):
             score += 25
         if lead.get("search_keywords"):
             score += 10
+        if lead.get("source_url"):
+            score += 5
         return min(score, 100)

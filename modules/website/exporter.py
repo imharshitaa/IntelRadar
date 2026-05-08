@@ -39,6 +39,14 @@ class WebsiteLeadExporter:
             "pain_point",
             "pitch_angle",
             "outreach_hook",
+            "source_url",
+            "discovery_query",
+            "validation_status",
+            "relevance_score",
+            "sales_fit_score",
+            "conversion_likelihood",
+            "quality_score",
+            "evaluation_reason",
         ]
         with path.open("w", newline="", encoding="utf-8") as file_obj:
             writer = csv.DictWriter(file_obj, fieldnames=fieldnames)
@@ -63,6 +71,14 @@ class WebsiteLeadExporter:
                     "pain_point": str(target.get("pain_point", "")),
                     "pitch_angle": str(target.get("pitch_angle", "")),
                     "outreach_hook": str(target.get("outreach_hook", "")),
+                    "source_url": str(target.get("source_url", "")),
+                    "discovery_query": str(target.get("discovery_query", "")),
+                    "validation_status": str(target.get("validation_status", "")),
+                    "relevance_score": str(target.get("relevance_score", "")),
+                    "sales_fit_score": str(target.get("sales_fit_score", "")),
+                    "conversion_likelihood": str(target.get("conversion_likelihood", "")),
+                    "quality_score": str(target.get("quality_score", "")),
+                    "evaluation_reason": str(target.get("evaluation_reason", "")),
                 }
             )
         return rows
