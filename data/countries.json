@@ -1,0 +1,1482 @@
+[
+  {
+    "iso2": "US",
+    "iso3": "USA",
+    "name": "United States",
+    "region": "Americas",
+    "subregion": "Northern America",
+    "capital": "Washington, D.C.",
+    "centroid": [-98.5, 39.8],
+    "isStrategic": true,
+    "profile": {
+      "summary": "The United States is the world's largest economy and preeminent military power, anchoring the global financial system through the US dollar's reserve currency status and leading alliance structures such as NATO. It is a dominant force in technology, defence, and energy production, and its policy choices on trade, sanctions, and security commitments have outsized effects on global markets and geopolitics. Strategic competition with China and support for allies including Ukraine, Israel, and Taiwan shape much of its current foreign policy posture.",
+      "relationships": ["NATO leader", "Strategic rivalry with China", "Security guarantor for Israel", "Security partner to Taiwan", "G7 and G20 member", "Major energy exporter"],
+      "sectors": ["defence", "technology", "semiconductors", "energy", "banking"]
+    }
+  },
+  {
+    "iso2": "CA",
+    "iso3": "CAN",
+    "name": "Canada",
+    "region": "Americas",
+    "subregion": "Northern America",
+    "capital": "Ottawa",
+    "centroid": [-106.3, 56.1],
+    "isStrategic": true,
+    "profile": {
+      "summary": "Canada is a major G7 economy and resource exporter closely integrated with the United States through trade and defence arrangements such as NORAD, while also pursuing independent trade diversification and multilateral engagement. It holds substantial energy, mineral, and agricultural resources and plays an active role in NATO and global climate and trade diplomacy. Canada's economy is highly dependent on cross-border trade with the United States.",
+      "relationships": ["NATO member", "NORAD partnership with United States", "G7 member", "Major energy and mineral exporter", "USMCA trade partner"],
+      "sectors": ["energy", "agriculture", "banking", "defence"]
+    }
+  },
+  {
+    "iso2": "MX",
+    "iso3": "MEX",
+    "name": "Mexico",
+    "region": "Americas",
+    "subregion": "Central America",
+    "capital": "Mexico City",
+    "centroid": [-102.5, 23.6],
+    "isStrategic": true,
+    "profile": {
+      "summary": "Mexico is a major manufacturing and export economy deeply integrated with the United States through the USMCA trade agreement, benefiting from nearshoring trends as companies diversify supply chains away from Asia. It faces significant security challenges from organized crime that intersect with US policy on migration and drug trafficking. Mexico's economic trajectory is closely tied to US trade, investment, and border policy.",
+      "relationships": ["USMCA trade partner", "Deep economic integration with United States", "G20 member", "Major manufacturing and nearshoring destination", "Security cooperation with United States on migration"],
+      "sectors": ["technology", "energy", "agriculture", "banking"]
+    }
+  },
+  {
+    "iso2": "BR",
+    "iso3": "BRA",
+    "name": "Brazil",
+    "region": "Americas",
+    "subregion": "South America",
+    "capital": "Brasília",
+    "centroid": [-55.8, -15.8],
+    "isStrategic": true,
+    "profile": {
+      "summary": "Brazil is Latin America's largest economy and a major global agricultural and commodities exporter, exercising significant regional leadership and playing an active role in groupings such as BRICS and the G20. It pursues an independent foreign policy balancing relationships with the United States, China, and other Global South partners. Brazil's environmental stewardship of the Amazon rainforest also gives it an outsized role in global climate diplomacy.",
+      "relationships": ["BRICS member", "G20 member", "Major agricultural exporter to China", "Regional leader in South America", "Mercosur founding member"],
+      "sectors": ["agriculture", "energy", "banking"]
+    }
+  },
+  {
+    "iso2": "AR",
+    "iso3": "ARG",
+    "name": "Argentina",
+    "region": "Americas",
+    "subregion": "South America",
+    "capital": "Buenos Aires",
+    "centroid": [-64.0, -36.5],
+    "isStrategic": false
+  },
+  {
+    "iso2": "CL",
+    "iso3": "CHL",
+    "name": "Chile",
+    "region": "Americas",
+    "subregion": "South America",
+    "capital": "Santiago",
+    "centroid": [-71.5, -35.7],
+    "isStrategic": false
+  },
+  {
+    "iso2": "CO",
+    "iso3": "COL",
+    "name": "Colombia",
+    "region": "Americas",
+    "subregion": "South America",
+    "capital": "Bogotá",
+    "centroid": [-74.3, 4.6],
+    "isStrategic": false
+  },
+  {
+    "iso2": "PE",
+    "iso3": "PER",
+    "name": "Peru",
+    "region": "Americas",
+    "subregion": "South America",
+    "capital": "Lima",
+    "centroid": [-76.0, -9.5],
+    "isStrategic": false
+  },
+  {
+    "iso2": "VE",
+    "iso3": "VEN",
+    "name": "Venezuela",
+    "region": "Americas",
+    "subregion": "South America",
+    "capital": "Caracas",
+    "centroid": [-66.6, 7.5],
+    "isStrategic": false
+  },
+  {
+    "iso2": "EC",
+    "iso3": "ECU",
+    "name": "Ecuador",
+    "region": "Americas",
+    "subregion": "South America",
+    "capital": "Quito",
+    "centroid": [-78.5, -1.5],
+    "isStrategic": false
+  },
+  {
+    "iso2": "BO",
+    "iso3": "BOL",
+    "name": "Bolivia",
+    "region": "Americas",
+    "subregion": "South America",
+    "capital": "Sucre",
+    "centroid": [-64.7, -17.0],
+    "isStrategic": false
+  },
+  {
+    "iso2": "PY",
+    "iso3": "PRY",
+    "name": "Paraguay",
+    "region": "Americas",
+    "subregion": "South America",
+    "capital": "Asunción",
+    "centroid": [-58.4, -23.4],
+    "isStrategic": false
+  },
+  {
+    "iso2": "UY",
+    "iso3": "URY",
+    "name": "Uruguay",
+    "region": "Americas",
+    "subregion": "South America",
+    "capital": "Montevideo",
+    "centroid": [-55.8, -32.8],
+    "isStrategic": false
+  },
+  {
+    "iso2": "CU",
+    "iso3": "CUB",
+    "name": "Cuba",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "capital": "Havana",
+    "centroid": [-79.0, 21.5],
+    "isStrategic": false
+  },
+  {
+    "iso2": "DO",
+    "iso3": "DOM",
+    "name": "Dominican Republic",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "capital": "Santo Domingo",
+    "centroid": [-70.2, 18.7],
+    "isStrategic": false
+  },
+  {
+    "iso2": "HT",
+    "iso3": "HTI",
+    "name": "Haiti",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "capital": "Port-au-Prince",
+    "centroid": [-72.3, 18.9],
+    "isStrategic": false
+  },
+  {
+    "iso2": "JM",
+    "iso3": "JAM",
+    "name": "Jamaica",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "capital": "Kingston",
+    "centroid": [-77.3, 18.1],
+    "isStrategic": false
+  },
+  {
+    "iso2": "PA",
+    "iso3": "PAN",
+    "name": "Panama",
+    "region": "Americas",
+    "subregion": "Central America",
+    "capital": "Panama City",
+    "centroid": [-80.0, 8.5],
+    "isStrategic": false
+  },
+  {
+    "iso2": "CR",
+    "iso3": "CRI",
+    "name": "Costa Rica",
+    "region": "Americas",
+    "subregion": "Central America",
+    "capital": "San José",
+    "centroid": [-84.0, 9.7],
+    "isStrategic": false
+  },
+  {
+    "iso2": "GT",
+    "iso3": "GTM",
+    "name": "Guatemala",
+    "region": "Americas",
+    "subregion": "Central America",
+    "capital": "Guatemala City",
+    "centroid": [-90.2, 15.8],
+    "isStrategic": false
+  },
+  {
+    "iso2": "HN",
+    "iso3": "HND",
+    "name": "Honduras",
+    "region": "Americas",
+    "subregion": "Central America",
+    "capital": "Tegucigalpa",
+    "centroid": [-86.6, 14.8],
+    "isStrategic": false
+  },
+  {
+    "iso2": "SV",
+    "iso3": "SLV",
+    "name": "El Salvador",
+    "region": "Americas",
+    "subregion": "Central America",
+    "capital": "San Salvador",
+    "centroid": [-88.9, 13.8],
+    "isStrategic": false
+  },
+  {
+    "iso2": "NI",
+    "iso3": "NIC",
+    "name": "Nicaragua",
+    "region": "Americas",
+    "subregion": "Central America",
+    "capital": "Managua",
+    "centroid": [-85.2, 12.9],
+    "isStrategic": false
+  },
+  {
+    "iso2": "TT",
+    "iso3": "TTO",
+    "name": "Trinidad and Tobago",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "capital": "Port of Spain",
+    "centroid": [-61.3, 10.5],
+    "isStrategic": false
+  },
+  {
+    "iso2": "BS",
+    "iso3": "BHS",
+    "name": "Bahamas",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "capital": "Nassau",
+    "centroid": [-77.4, 24.3],
+    "isStrategic": false
+  },
+  {
+    "iso2": "GB",
+    "iso3": "GBR",
+    "name": "United Kingdom",
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "capital": "London",
+    "centroid": [-2.0, 54.0],
+    "isStrategic": true,
+    "profile": {
+      "summary": "The United Kingdom is a leading European military and diplomatic power, a nuclear state, and a permanent member of the UN Security Council, with global financial influence centered on the City of London. Post-Brexit, it has sought to deepen bilateral security and trade ties, including through alliances such as AUKUS, while remaining a core NATO member. Its economy is heavily weighted toward financial services, pharmaceuticals, and advanced defence industries.",
+      "relationships": ["Permanent UN Security Council member", "NATO member", "AUKUS partner", "Close ally of United States", "G7 member", "Major financial services hub"],
+      "sectors": ["banking", "defence", "pharmaceuticals", "energy"]
+    }
+  },
+  {
+    "iso2": "DE",
+    "iso3": "DEU",
+    "name": "Germany",
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "capital": "Berlin",
+    "centroid": [10.4, 51.2],
+    "isStrategic": true,
+    "profile": {
+      "summary": "Germany is Europe's largest economy and a leading industrial and exporting power, central to the European Union's economic and political direction. It has traditionally relied on energy imports and export-led manufacturing, particularly automotive and machinery, and has increased defence spending and military engagement following Russia's invasion of Ukraine. Germany's economic policy choices carry significant weight for the eurozone and broader European stability.",
+      "relationships": ["EU economic leader", "NATO member", "Major trading partner of China", "Key energy relationship shift away from Russia", "G7 member", "Eurozone anchor economy"],
+      "sectors": ["technology", "energy", "defence", "banking"]
+    }
+  },
+  {
+    "iso2": "FR",
+    "iso3": "FRA",
+    "name": "France",
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "capital": "Paris",
+    "centroid": [2.5, 46.6],
+    "isStrategic": true,
+    "profile": {
+      "summary": "France is a nuclear-armed permanent member of the UN Security Council and a leading European military and diplomatic power, with global reach through its overseas territories and historic ties across Africa. It is a core driver of European Union policy alongside Germany and maintains an independent defence-industrial base and nuclear deterrent. France plays an active role in NATO, African security operations, and global energy policy through its civil nuclear industry.",
+      "relationships": ["Permanent UN Security Council member", "NATO member", "EU co-leader with Germany", "Nuclear power", "G7 member", "Historic ties across Francophone Africa"],
+      "sectors": ["defence", "energy", "banking", "pharmaceuticals"]
+    }
+  },
+  {
+    "iso2": "PL",
+    "iso3": "POL",
+    "name": "Poland",
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "capital": "Warsaw",
+    "centroid": [19.4, 52.1],
+    "isStrategic": true,
+    "profile": {
+      "summary": "Poland is a rapidly growing Central European economy and NATO's eastern frontline state, which has become a critical logistics and military hub for Western support to Ukraine following Russia's invasion. It has significantly increased defence spending and military modernization, positioning itself as a leading European military power. Poland's economic and security trajectory is closely tied to EU integration and the broader confrontation between NATO and Russia.",
+      "relationships": ["NATO frontline member", "EU member", "Major logistics hub for Ukraine support", "Rapidly expanding defence spending", "Tensions with Russia and Belarus"],
+      "sectors": ["defence", "energy", "agriculture"]
+    }
+  },
+  {
+    "iso2": "UA",
+    "iso3": "UKR",
+    "name": "Ukraine",
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "capital": "Kyiv",
+    "centroid": [31.2, 49.0],
+    "isStrategic": true,
+    "profile": {
+      "summary": "Ukraine is a major European agricultural producer whose full-scale invasion by Russia beginning in 2022 made it a focal point of European security, triggering unprecedented Western military and financial support. Its war effort and reconstruction needs have drawn deep involvement from the United States, European Union, and NATO members, while its outcome is widely seen as pivotal to the future of European security architecture. Ukraine's grain exports are also significant to global food security.",
+      "relationships": ["At war with Russia", "Backed by NATO and EU states", "Major grain exporter", "EU candidate member", "Supported militarily by United States"],
+      "sectors": ["agriculture", "defence", "energy"]
+    }
+  },
+  {
+    "iso2": "IT",
+    "iso3": "ITA",
+    "name": "Italy",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "capital": "Rome",
+    "centroid": [12.6, 42.8],
+    "isStrategic": false
+  },
+  {
+    "iso2": "ES",
+    "iso3": "ESP",
+    "name": "Spain",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "capital": "Madrid",
+    "centroid": [-3.7, 40.3],
+    "isStrategic": false
+  },
+  {
+    "iso2": "NL",
+    "iso3": "NLD",
+    "name": "Netherlands",
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "capital": "Amsterdam",
+    "centroid": [5.3, 52.2],
+    "isStrategic": false
+  },
+  {
+    "iso2": "BE",
+    "iso3": "BEL",
+    "name": "Belgium",
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "capital": "Brussels",
+    "centroid": [4.5, 50.6],
+    "isStrategic": false
+  },
+  {
+    "iso2": "CH",
+    "iso3": "CHE",
+    "name": "Switzerland",
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "capital": "Bern",
+    "centroid": [8.2, 46.8],
+    "isStrategic": false
+  },
+  {
+    "iso2": "AT",
+    "iso3": "AUT",
+    "name": "Austria",
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "capital": "Vienna",
+    "centroid": [14.0, 47.6],
+    "isStrategic": false
+  },
+  {
+    "iso2": "SE",
+    "iso3": "SWE",
+    "name": "Sweden",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "capital": "Stockholm",
+    "centroid": [17.7, 62.2],
+    "isStrategic": false
+  },
+  {
+    "iso2": "NO",
+    "iso3": "NOR",
+    "name": "Norway",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "capital": "Oslo",
+    "centroid": [10.0, 64.5],
+    "isStrategic": false
+  },
+  {
+    "iso2": "DK",
+    "iso3": "DNK",
+    "name": "Denmark",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "capital": "Copenhagen",
+    "centroid": [10.0, 56.1],
+    "isStrategic": false
+  },
+  {
+    "iso2": "FI",
+    "iso3": "FIN",
+    "name": "Finland",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "capital": "Helsinki",
+    "centroid": [25.7, 64.9],
+    "isStrategic": false
+  },
+  {
+    "iso2": "IE",
+    "iso3": "IRL",
+    "name": "Ireland",
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "capital": "Dublin",
+    "centroid": [-8.0, 53.3],
+    "isStrategic": false
+  },
+  {
+    "iso2": "PT",
+    "iso3": "PRT",
+    "name": "Portugal",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "capital": "Lisbon",
+    "centroid": [-8.2, 39.6],
+    "isStrategic": false
+  },
+  {
+    "iso2": "GR",
+    "iso3": "GRC",
+    "name": "Greece",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "capital": "Athens",
+    "centroid": [22.0, 39.1],
+    "isStrategic": false
+  },
+  {
+    "iso2": "CZ",
+    "iso3": "CZE",
+    "name": "Czechia",
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "capital": "Prague",
+    "centroid": [15.3, 49.8],
+    "isStrategic": false
+  },
+  {
+    "iso2": "SK",
+    "iso3": "SVK",
+    "name": "Slovakia",
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "capital": "Bratislava",
+    "centroid": [19.5, 48.7],
+    "isStrategic": false
+  },
+  {
+    "iso2": "HU",
+    "iso3": "HUN",
+    "name": "Hungary",
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "capital": "Budapest",
+    "centroid": [19.5, 47.1],
+    "isStrategic": false
+  },
+  {
+    "iso2": "RO",
+    "iso3": "ROU",
+    "name": "Romania",
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "capital": "Bucharest",
+    "centroid": [24.9, 45.9],
+    "isStrategic": false
+  },
+  {
+    "iso2": "BG",
+    "iso3": "BGR",
+    "name": "Bulgaria",
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "capital": "Sofia",
+    "centroid": [25.5, 42.7],
+    "isStrategic": false
+  },
+  {
+    "iso2": "HR",
+    "iso3": "HRV",
+    "name": "Croatia",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "capital": "Zagreb",
+    "centroid": [16.4, 45.1],
+    "isStrategic": false
+  },
+  {
+    "iso2": "SI",
+    "iso3": "SVN",
+    "name": "Slovenia",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "capital": "Ljubljana",
+    "centroid": [14.8, 46.1],
+    "isStrategic": false
+  },
+  {
+    "iso2": "RS",
+    "iso3": "SRB",
+    "name": "Serbia",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "capital": "Belgrade",
+    "centroid": [20.9, 44.0],
+    "isStrategic": false
+  },
+  {
+    "iso2": "BA",
+    "iso3": "BIH",
+    "name": "Bosnia and Herzegovina",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "capital": "Sarajevo",
+    "centroid": [17.8, 44.2],
+    "isStrategic": false
+  },
+  {
+    "iso2": "AL",
+    "iso3": "ALB",
+    "name": "Albania",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "capital": "Tirana",
+    "centroid": [20.0, 41.2],
+    "isStrategic": false
+  },
+  {
+    "iso2": "MK",
+    "iso3": "MKD",
+    "name": "North Macedonia",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "capital": "Skopje",
+    "centroid": [21.7, 41.6],
+    "isStrategic": false
+  },
+  {
+    "iso2": "ME",
+    "iso3": "MNE",
+    "name": "Montenegro",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "capital": "Podgorica",
+    "centroid": [19.3, 42.7],
+    "isStrategic": false
+  },
+  {
+    "iso2": "XK",
+    "iso3": "XKX",
+    "name": "Kosovo",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "capital": "Pristina",
+    "centroid": [20.9, 42.6],
+    "isStrategic": false
+  },
+  {
+    "iso2": "LT",
+    "iso3": "LTU",
+    "name": "Lithuania",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "capital": "Vilnius",
+    "centroid": [23.9, 55.2],
+    "isStrategic": false
+  },
+  {
+    "iso2": "LV",
+    "iso3": "LVA",
+    "name": "Latvia",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "capital": "Riga",
+    "centroid": [24.6, 56.9],
+    "isStrategic": false
+  },
+  {
+    "iso2": "EE",
+    "iso3": "EST",
+    "name": "Estonia",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "capital": "Tallinn",
+    "centroid": [25.0, 58.6],
+    "isStrategic": false
+  },
+  {
+    "iso2": "BY",
+    "iso3": "BLR",
+    "name": "Belarus",
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "capital": "Minsk",
+    "centroid": [27.9, 53.7],
+    "isStrategic": false
+  },
+  {
+    "iso2": "MD",
+    "iso3": "MDA",
+    "name": "Moldova",
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "capital": "Chișinău",
+    "centroid": [28.4, 47.2],
+    "isStrategic": false
+  },
+  {
+    "iso2": "IS",
+    "iso3": "ISL",
+    "name": "Iceland",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "capital": "Reykjavík",
+    "centroid": [-18.5, 64.9],
+    "isStrategic": false
+  },
+  {
+    "iso2": "LU",
+    "iso3": "LUX",
+    "name": "Luxembourg",
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "capital": "Luxembourg",
+    "centroid": [6.1, 49.8],
+    "isStrategic": false
+  },
+  {
+    "iso2": "CY",
+    "iso3": "CYP",
+    "name": "Cyprus",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "capital": "Nicosia",
+    "centroid": [33.4, 35.1],
+    "isStrategic": false
+  },
+  {
+    "iso2": "MT",
+    "iso3": "MLT",
+    "name": "Malta",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "capital": "Valletta",
+    "centroid": [14.4, 35.9],
+    "isStrategic": false
+  },
+  {
+    "iso2": "RU",
+    "iso3": "RUS",
+    "name": "Russia",
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "capital": "Moscow",
+    "centroid": [94.0, 61.0],
+    "isStrategic": true,
+    "profile": {
+      "summary": "Russia is a nuclear-armed major power and the world's largest country by territory, with vast oil and gas reserves that underpin much of its economic and geopolitical leverage, particularly over Europe. Its invasion of Ukraine beginning in 2022 triggered extensive Western sanctions and reoriented its trade and diplomatic relationships toward China and other non-Western partners. Russia retains a permanent seat on the UN Security Council and significant military and energy influence across Eurasia.",
+      "relationships": ["Permanent UN Security Council member", "Conflict with Ukraine", "Strategic partnership with China", "Sanctioned by Western states", "Major energy supplier", "Leading role in CSTO"],
+      "sectors": ["energy", "defence", "agriculture"]
+    }
+  },
+  {
+    "iso2": "CN",
+    "iso3": "CHN",
+    "name": "China",
+    "region": "Asia",
+    "subregion": "East Asia",
+    "capital": "Beijing",
+    "centroid": [104.0, 35.0],
+    "isStrategic": true,
+    "profile": {
+      "summary": "China is the world's second-largest economy and largest manufacturing power, central to global supply chains in electronics, batteries, and consumer goods. It pursues an expanding military and geopolitical footprint through initiatives like the Belt and Road Initiative, and maintains contested claims in the South China Sea and over Taiwan. Its strategic rivalry with the United States spans trade, technology, and security domains and shapes much of contemporary great-power competition.",
+      "relationships": ["Strategic rivalry with United States", "Belt and Road Initiative leader", "Claims over Taiwan", "Partnership with Russia", "SCO and BRICS member", "Major trading partner to ASEAN"],
+      "sectors": ["technology", "semiconductors", "defence", "shipping", "banking"]
+    }
+  },
+  {
+    "iso2": "IN",
+    "iso3": "IND",
+    "name": "India",
+    "region": "Asia",
+    "subregion": "South Asia",
+    "capital": "New Delhi",
+    "centroid": [79.1, 21.1],
+    "isStrategic": true,
+    "profile": {
+      "summary": "India is the world's most populous country and a rapidly growing major economy, positioning itself as a counterweight to China within the Indo-Pacific while maintaining strategic autonomy through its non-aligned foreign policy tradition. It is a nuclear power with longstanding tensions with Pakistan and China, and plays a growing role in global technology services, pharmaceuticals, and defence manufacturing. India is a key member of groupings including the Quad, G20, and BRICS.",
+      "relationships": ["Quad member", "Strategic tensions with Pakistan", "Border disputes with China", "BRICS and G20 member", "Major arms importer", "Growing partnership with United States"],
+      "sectors": ["technology", "pharmaceuticals", "defence", "agriculture"]
+    }
+  },
+  {
+    "iso2": "JP",
+    "iso3": "JPN",
+    "name": "Japan",
+    "region": "Asia",
+    "subregion": "East Asia",
+    "capital": "Tokyo",
+    "centroid": [138.0, 36.5],
+    "isStrategic": true,
+    "profile": {
+      "summary": "Japan is a leading industrial and technological economy and a key US treaty ally in the Indo-Pacific, playing an increasingly active security role in response to regional tensions involving China, North Korea, and Taiwan. It is a major investor and trading partner across Asia and a global leader in advanced manufacturing, robotics, and semiconductor equipment. Japan has steadily expanded its defence capabilities despite its constitutionally pacifist posture.",
+      "relationships": ["US-Japan security alliance", "G7 member", "Tensions with China over territorial disputes", "Concerns over North Korea", "Quad member", "Leading semiconductor equipment exporter"],
+      "sectors": ["technology", "semiconductors", "defence", "banking"]
+    }
+  },
+  {
+    "iso2": "TW",
+    "iso3": "TWN",
+    "name": "Taiwan",
+    "region": "Asia",
+    "subregion": "East Asia",
+    "capital": "Taipei",
+    "centroid": [121.0, 23.7],
+    "isStrategic": true,
+    "profile": {
+      "summary": "Taiwan is a self-governed democracy and the world's dominant producer of advanced semiconductors, making it critical to global technology supply chains. It faces sustained military, diplomatic, and economic pressure from China, which claims the island as its territory, and relies on informal but substantial security and economic backing from the United States and other partners. Cross-strait tensions over Taiwan's status are widely viewed as one of the most significant flashpoints in global geopolitics.",
+      "relationships": ["Claimed by China", "Informal security backing from United States", "Dominant semiconductor producer", "Tensions across the Taiwan Strait", "Key technology supplier to global industry"],
+      "sectors": ["semiconductors", "technology", "defence"]
+    }
+  },
+  {
+    "iso2": "IR",
+    "iso3": "IRN",
+    "name": "Iran",
+    "region": "Asia",
+    "subregion": "Middle East",
+    "capital": "Tehran",
+    "centroid": [53.7, 32.4],
+    "isStrategic": true,
+    "profile": {
+      "summary": "Iran is a major regional power in the Middle East with significant oil and gas reserves, a contested nuclear program, and an extensive network of allied armed groups across the region. It maintains an adversarial relationship with the United States and Israel, subject to extensive international sanctions, while cultivating closer ties with Russia and China. Iran's regional influence and nuclear ambitions make it a central factor in Middle Eastern security dynamics.",
+      "relationships": ["Adversarial relationship with United States", "Adversarial relationship with Israel", "Sanctioned by Western states", "Partnership with Russia", "Support for regional armed groups", "Major oil and gas reserves"],
+      "sectors": ["energy", "defence"]
+    }
+  },
+  {
+    "iso2": "IL",
+    "iso3": "ISR",
+    "name": "Israel",
+    "region": "Asia",
+    "subregion": "Middle East",
+    "capital": "Jerusalem",
+    "centroid": [35.0, 31.3],
+    "isStrategic": true,
+    "profile": {
+      "summary": "Israel is a technologically advanced economy and the dominant military power in its immediate region, maintaining a close strategic partnership with the United States. It is engaged in longstanding conflict and tension with Iran and various regional armed groups, and its security posture and relations with neighboring and Arab states remain central to Middle East stability. Israel is a global leader in defence technology, cybersecurity, and advanced agriculture techniques.",
+      "relationships": ["Strategic alliance with United States", "Adversarial relationship with Iran", "Conflict with regional armed groups", "Abraham Accords partner", "Leading defence technology exporter"],
+      "sectors": ["defence", "technology", "agriculture", "pharmaceuticals"]
+    }
+  },
+  {
+    "iso2": "SA",
+    "iso3": "SAU",
+    "name": "Saudi Arabia",
+    "region": "Asia",
+    "subregion": "Middle East",
+    "capital": "Riyadh",
+    "centroid": [45.0, 24.0],
+    "isStrategic": true,
+    "profile": {
+      "summary": "Saudi Arabia is the world's largest oil exporter and a dominant economic and religious power in the Middle East, leading the OPEC+ group in shaping global energy markets. It is pursuing an economic diversification program away from oil dependency while maintaining a close, if periodically strained, security relationship with the United States. Saudi Arabia's regional rivalry with Iran and its role in Gulf security arrangements make it central to Middle East geopolitics.",
+      "relationships": ["OPEC+ leader", "Security partnership with United States", "Regional rivalry with Iran", "G20 member", "Major oil exporter to Asia"],
+      "sectors": ["energy", "defence", "banking"]
+    }
+  },
+  {
+    "iso2": "KP",
+    "iso3": "PRK",
+    "name": "North Korea",
+    "region": "Asia",
+    "subregion": "East Asia",
+    "capital": "Pyongyang",
+    "centroid": [127.5, 40.3],
+    "isStrategic": true,
+    "profile": {
+      "summary": "North Korea is an isolated, nuclear-armed state under single-party rule, subject to extensive international sanctions over its weapons programs. It maintains a heavily militarized border with South Korea and relies on China and, increasingly, Russia for economic and diplomatic support. Its nuclear and missile development continue to be a central concern for regional and global security.",
+      "relationships": ["Nuclear weapons state", "Sanctioned by United Nations", "Tensions with South Korea", "Dependent on China for trade", "Growing ties with Russia"],
+      "sectors": ["defence"]
+    }
+  },
+  {
+    "iso2": "KR",
+    "iso3": "KOR",
+    "name": "South Korea",
+    "region": "Asia",
+    "subregion": "East Asia",
+    "capital": "Seoul",
+    "centroid": [127.8, 36.3],
+    "isStrategic": true,
+    "profile": {
+      "summary": "South Korea is a major industrial and technological power, a global leader in semiconductors, shipbuilding, and consumer electronics, and a key US treaty ally in Northeast Asia. It faces persistent security tensions with North Korea and plays an increasingly active role in regional diplomacy and defence cooperation. South Korea's economy is deeply integrated into global technology and manufacturing supply chains.",
+      "relationships": ["US-South Korea security alliance", "Tensions with North Korea", "Leading semiconductor exporter", "G20 member", "Major shipbuilding power"],
+      "sectors": ["semiconductors", "technology", "defence", "shipping"]
+    }
+  },
+  {
+    "iso2": "TR",
+    "iso3": "TUR",
+    "name": "Turkey",
+    "region": "Asia",
+    "subregion": "Middle East",
+    "capital": "Ankara",
+    "centroid": [35.2, 39.0],
+    "isStrategic": true,
+    "profile": {
+      "summary": "Turkey is a NATO member and regional power straddling Europe and the Middle East, with an expanding domestic defence industry and an active, often independent foreign policy that has included mediation between Russia and Ukraine. It maintains complex relationships with the United States, European Union, and Russia simultaneously, and plays a central role in regional security issues from Syria to the Caucasus. Turkey's geographic position gives it significant control over Black Sea and Mediterranean shipping routes.",
+      "relationships": ["NATO member", "EU candidate relationship", "Balancing ties with Russia and the West", "Growing domestic defence industry", "Regional influence in Syria and the Caucasus"],
+      "sectors": ["defence", "energy", "shipping", "agriculture"]
+    }
+  },
+  {
+    "iso2": "AE",
+    "iso3": "ARE",
+    "name": "United Arab Emirates",
+    "region": "Asia",
+    "subregion": "Middle East",
+    "capital": "Abu Dhabi",
+    "centroid": [54.3, 23.8],
+    "isStrategic": true,
+    "profile": {
+      "summary": "The United Arab Emirates is a major Gulf trade, logistics, and financial hub that has diversified its economy well beyond oil, positioning itself as a neutral broker and investment destination between Western, Russian, Chinese, and regional interests. It maintains close security ties with the United States while pursuing pragmatic economic relationships across geopolitical divides. The UAE's ports and airports serve as critical global shipping and logistics nodes.",
+      "relationships": ["Abraham Accords partner", "Security partnership with United States", "Major global shipping and logistics hub", "OPEC member", "Growing financial and investment hub"],
+      "sectors": ["energy", "shipping", "banking", "technology"]
+    }
+  },
+  {
+    "iso2": "PK",
+    "iso3": "PAK",
+    "name": "Pakistan",
+    "region": "Asia",
+    "subregion": "South Asia",
+    "capital": "Islamabad",
+    "centroid": [69.3, 30.4],
+    "isStrategic": true,
+    "profile": {
+      "summary": "Pakistan is a nuclear-armed state with a longstanding strategic rivalry with India and a historically close, if fluctuating, relationship with China through major infrastructure investment under the China-Pakistan Economic Corridor. Its economy faces recurring fiscal and external debt pressures, and its stability has broader implications for regional security, including Afghanistan. Pakistan's military holds significant influence over national security and foreign policy decisions.",
+      "relationships": ["Nuclear weapons state", "Strategic rivalry with India", "Close partnership with China", "Border tensions with Afghanistan", "IMF program dependency"],
+      "sectors": ["defence", "agriculture", "energy"]
+    }
+  },
+  {
+    "iso2": "ID",
+    "iso3": "IDN",
+    "name": "Indonesia",
+    "region": "Asia",
+    "subregion": "Southeast Asia",
+    "capital": "Jakarta",
+    "centroid": [113.9, -0.8],
+    "isStrategic": true,
+    "profile": {
+      "summary": "Indonesia is Southeast Asia's largest economy and most populous nation, holding significant nickel and other critical mineral reserves central to global battery and electric vehicle supply chains. It pursues a non-aligned foreign policy while playing a leading role in ASEAN and the G20, balancing relationships with the United States, China, and other major powers. Indonesia's archipelagic geography gives it strategic control over key maritime shipping routes.",
+      "relationships": ["ASEAN leader", "G20 member", "Major nickel and critical minerals exporter", "Non-aligned foreign policy", "Strategic maritime chokepoints"],
+      "sectors": ["energy", "shipping", "agriculture", "technology"]
+    }
+  },
+  {
+    "iso2": "QA",
+    "iso3": "QAT",
+    "name": "Qatar",
+    "region": "Asia",
+    "subregion": "Middle East",
+    "capital": "Doha",
+    "centroid": [51.2, 25.3],
+    "isStrategic": false
+  },
+  {
+    "iso2": "KW",
+    "iso3": "KWT",
+    "name": "Kuwait",
+    "region": "Asia",
+    "subregion": "Middle East",
+    "capital": "Kuwait City",
+    "centroid": [47.5, 29.3],
+    "isStrategic": false
+  },
+  {
+    "iso2": "BH",
+    "iso3": "BHR",
+    "name": "Bahrain",
+    "region": "Asia",
+    "subregion": "Middle East",
+    "capital": "Manama",
+    "centroid": [50.6, 26.0],
+    "isStrategic": false
+  },
+  {
+    "iso2": "OM",
+    "iso3": "OMN",
+    "name": "Oman",
+    "region": "Asia",
+    "subregion": "Middle East",
+    "capital": "Muscat",
+    "centroid": [56.1, 21.5],
+    "isStrategic": false
+  },
+  {
+    "iso2": "JO",
+    "iso3": "JOR",
+    "name": "Jordan",
+    "region": "Asia",
+    "subregion": "Middle East",
+    "capital": "Amman",
+    "centroid": [36.2, 31.2],
+    "isStrategic": false
+  },
+  {
+    "iso2": "LB",
+    "iso3": "LBN",
+    "name": "Lebanon",
+    "region": "Asia",
+    "subregion": "Middle East",
+    "capital": "Beirut",
+    "centroid": [35.9, 33.9],
+    "isStrategic": false
+  },
+  {
+    "iso2": "IQ",
+    "iso3": "IRQ",
+    "name": "Iraq",
+    "region": "Asia",
+    "subregion": "Middle East",
+    "capital": "Baghdad",
+    "centroid": [43.7, 33.1],
+    "isStrategic": false
+  },
+  {
+    "iso2": "SY",
+    "iso3": "SYR",
+    "name": "Syria",
+    "region": "Asia",
+    "subregion": "Middle East",
+    "capital": "Damascus",
+    "centroid": [38.5, 35.0],
+    "isStrategic": false
+  },
+  {
+    "iso2": "YE",
+    "iso3": "YEM",
+    "name": "Yemen",
+    "region": "Asia",
+    "subregion": "Middle East",
+    "capital": "Sana'a",
+    "centroid": [47.6, 15.5],
+    "isStrategic": false
+  },
+  {
+    "iso2": "AF",
+    "iso3": "AFG",
+    "name": "Afghanistan",
+    "region": "Asia",
+    "subregion": "South Asia",
+    "capital": "Kabul",
+    "centroid": [66.0, 33.8],
+    "isStrategic": false
+  },
+  {
+    "iso2": "BD",
+    "iso3": "BGD",
+    "name": "Bangladesh",
+    "region": "Asia",
+    "subregion": "South Asia",
+    "capital": "Dhaka",
+    "centroid": [90.4, 23.7],
+    "isStrategic": false
+  },
+  {
+    "iso2": "LK",
+    "iso3": "LKA",
+    "name": "Sri Lanka",
+    "region": "Asia",
+    "subregion": "South Asia",
+    "capital": "Sri Jayawardenepura Kotte",
+    "centroid": [80.7, 7.9],
+    "isStrategic": false
+  },
+  {
+    "iso2": "NP",
+    "iso3": "NPL",
+    "name": "Nepal",
+    "region": "Asia",
+    "subregion": "South Asia",
+    "capital": "Kathmandu",
+    "centroid": [84.1, 28.2],
+    "isStrategic": false
+  },
+  {
+    "iso2": "MM",
+    "iso3": "MMR",
+    "name": "Myanmar",
+    "region": "Asia",
+    "subregion": "Southeast Asia",
+    "capital": "Naypyidaw",
+    "centroid": [96.1, 21.9],
+    "isStrategic": false
+  },
+  {
+    "iso2": "TH",
+    "iso3": "THA",
+    "name": "Thailand",
+    "region": "Asia",
+    "subregion": "Southeast Asia",
+    "capital": "Bangkok",
+    "centroid": [101.0, 15.9],
+    "isStrategic": false
+  },
+  {
+    "iso2": "VN",
+    "iso3": "VNM",
+    "name": "Vietnam",
+    "region": "Asia",
+    "subregion": "Southeast Asia",
+    "capital": "Hanoi",
+    "centroid": [108.3, 16.2],
+    "isStrategic": false
+  },
+  {
+    "iso2": "PH",
+    "iso3": "PHL",
+    "name": "Philippines",
+    "region": "Asia",
+    "subregion": "Southeast Asia",
+    "capital": "Manila",
+    "centroid": [122.0, 12.9],
+    "isStrategic": false
+  },
+  {
+    "iso2": "MY",
+    "iso3": "MYS",
+    "name": "Malaysia",
+    "region": "Asia",
+    "subregion": "Southeast Asia",
+    "capital": "Kuala Lumpur",
+    "centroid": [112.5, 2.5],
+    "isStrategic": false
+  },
+  {
+    "iso2": "SG",
+    "iso3": "SGP",
+    "name": "Singapore",
+    "region": "Asia",
+    "subregion": "Southeast Asia",
+    "capital": "Singapore",
+    "centroid": [103.8, 1.35],
+    "isStrategic": false
+  },
+  {
+    "iso2": "KH",
+    "iso3": "KHM",
+    "name": "Cambodia",
+    "region": "Asia",
+    "subregion": "Southeast Asia",
+    "capital": "Phnom Penh",
+    "centroid": [104.9, 12.6],
+    "isStrategic": false
+  },
+  {
+    "iso2": "LA",
+    "iso3": "LAO",
+    "name": "Laos",
+    "region": "Asia",
+    "subregion": "Southeast Asia",
+    "capital": "Vientiane",
+    "centroid": [103.5, 18.0],
+    "isStrategic": false
+  },
+  {
+    "iso2": "MN",
+    "iso3": "MNG",
+    "name": "Mongolia",
+    "region": "Asia",
+    "subregion": "East Asia",
+    "capital": "Ulaanbaatar",
+    "centroid": [103.8, 46.9],
+    "isStrategic": false
+  },
+  {
+    "iso2": "KZ",
+    "iso3": "KAZ",
+    "name": "Kazakhstan",
+    "region": "Asia",
+    "subregion": "Central Asia",
+    "capital": "Astana",
+    "centroid": [67.0, 48.0],
+    "isStrategic": false
+  },
+  {
+    "iso2": "UZ",
+    "iso3": "UZB",
+    "name": "Uzbekistan",
+    "region": "Asia",
+    "subregion": "Central Asia",
+    "capital": "Tashkent",
+    "centroid": [64.6, 41.4],
+    "isStrategic": false
+  },
+  {
+    "iso2": "TM",
+    "iso3": "TKM",
+    "name": "Turkmenistan",
+    "region": "Asia",
+    "subregion": "Central Asia",
+    "capital": "Ashgabat",
+    "centroid": [59.6, 39.0],
+    "isStrategic": false
+  },
+  {
+    "iso2": "KG",
+    "iso3": "KGZ",
+    "name": "Kyrgyzstan",
+    "region": "Asia",
+    "subregion": "Central Asia",
+    "capital": "Bishkek",
+    "centroid": [74.8, 41.2],
+    "isStrategic": false
+  },
+  {
+    "iso2": "TJ",
+    "iso3": "TJK",
+    "name": "Tajikistan",
+    "region": "Asia",
+    "subregion": "Central Asia",
+    "capital": "Dushanbe",
+    "centroid": [71.3, 38.9],
+    "isStrategic": false
+  },
+  {
+    "iso2": "AZ",
+    "iso3": "AZE",
+    "name": "Azerbaijan",
+    "region": "Asia",
+    "subregion": "Caucasus",
+    "capital": "Baku",
+    "centroid": [47.5, 40.3],
+    "isStrategic": false
+  },
+  {
+    "iso2": "AM",
+    "iso3": "ARM",
+    "name": "Armenia",
+    "region": "Asia",
+    "subregion": "Caucasus",
+    "capital": "Yerevan",
+    "centroid": [45.0, 40.1],
+    "isStrategic": false
+  },
+  {
+    "iso2": "GE",
+    "iso3": "GEO",
+    "name": "Georgia",
+    "region": "Asia",
+    "subregion": "Caucasus",
+    "capital": "Tbilisi",
+    "centroid": [43.4, 42.2],
+    "isStrategic": false
+  },
+  {
+    "iso2": "EG",
+    "iso3": "EGY",
+    "name": "Egypt",
+    "region": "Africa",
+    "subregion": "North Africa",
+    "capital": "Cairo",
+    "centroid": [30.0, 26.8],
+    "isStrategic": true,
+    "profile": {
+      "summary": "Egypt is the most populous Arab nation and controls the Suez Canal, one of the world's most critical maritime trade routes, giving it major strategic leverage over global shipping and energy flows. It receives substantial military and economic support from the United States and Gulf states, and plays a central mediating role in Middle East diplomacy, particularly regarding Gaza. Egypt's economy faces persistent pressures from debt, currency instability, and population growth.",
+      "relationships": ["Controls the Suez Canal", "Security partnership with United States", "Mediator in Israeli-Palestinian diplomacy", "Supported by Gulf state financing", "Arab League leader"],
+      "sectors": ["shipping", "energy", "agriculture", "defence"]
+    }
+  },
+  {
+    "iso2": "ZA",
+    "iso3": "ZAF",
+    "name": "South Africa",
+    "region": "Africa",
+    "subregion": "Sub-Saharan Africa",
+    "capital": "Pretoria",
+    "centroid": [24.7, -29.0],
+    "isStrategic": true,
+    "profile": {
+      "summary": "South Africa is the most industrialized economy in Sub-Saharan Africa and a key member of BRICS, serving as a diplomatic and economic gateway to the African continent. It holds significant mineral and mining resources and plays an active role in African Union diplomacy and global Global South coalitions. Domestic challenges including energy infrastructure constraints and inequality continue to shape its economic trajectory.",
+      "relationships": ["BRICS member", "G20 member", "African Union leadership role", "Major mineral and mining exporter", "Non-aligned foreign policy positioning"],
+      "sectors": ["energy", "banking", "agriculture"]
+    }
+  },
+  {
+    "iso2": "NG",
+    "iso3": "NGA",
+    "name": "Nigeria",
+    "region": "Africa",
+    "subregion": "Sub-Saharan Africa",
+    "capital": "Abuja",
+    "centroid": [8.1, 9.1],
+    "isStrategic": false
+  },
+  {
+    "iso2": "KE",
+    "iso3": "KEN",
+    "name": "Kenya",
+    "region": "Africa",
+    "subregion": "Sub-Saharan Africa",
+    "capital": "Nairobi",
+    "centroid": [37.9, 0.0],
+    "isStrategic": false
+  },
+  {
+    "iso2": "ET",
+    "iso3": "ETH",
+    "name": "Ethiopia",
+    "region": "Africa",
+    "subregion": "Sub-Saharan Africa",
+    "capital": "Addis Ababa",
+    "centroid": [39.6, 9.1],
+    "isStrategic": false
+  },
+  {
+    "iso2": "MA",
+    "iso3": "MAR",
+    "name": "Morocco",
+    "region": "Africa",
+    "subregion": "North Africa",
+    "capital": "Rabat",
+    "centroid": [-6.0, 31.8],
+    "isStrategic": false
+  },
+  {
+    "iso2": "DZ",
+    "iso3": "DZA",
+    "name": "Algeria",
+    "region": "Africa",
+    "subregion": "North Africa",
+    "capital": "Algiers",
+    "centroid": [2.6, 28.0],
+    "isStrategic": false
+  },
+  {
+    "iso2": "TN",
+    "iso3": "TUN",
+    "name": "Tunisia",
+    "region": "Africa",
+    "subregion": "North Africa",
+    "capital": "Tunis",
+    "centroid": [9.5, 34.0],
+    "isStrategic": false
+  },
+  {
+    "iso2": "LY",
+    "iso3": "LBY",
+    "name": "Libya",
+    "region": "Africa",
+    "subregion": "North Africa",
+    "capital": "Tripoli",
+    "centroid": [17.2, 26.3],
+    "isStrategic": false
+  },
+  {
+    "iso2": "SD",
+    "iso3": "SDN",
+    "name": "Sudan",
+    "region": "Africa",
+    "subregion": "North Africa",
+    "capital": "Khartoum",
+    "centroid": [30.2, 15.6],
+    "isStrategic": false
+  },
+  {
+    "iso2": "GH",
+    "iso3": "GHA",
+    "name": "Ghana",
+    "region": "Africa",
+    "subregion": "Sub-Saharan Africa",
+    "capital": "Accra",
+    "centroid": [-1.0, 7.9],
+    "isStrategic": false
+  },
+  {
+    "iso2": "CI",
+    "iso3": "CIV",
+    "name": "Ivory Coast",
+    "region": "Africa",
+    "subregion": "Sub-Saharan Africa",
+    "capital": "Yamoussoukro",
+    "centroid": [-5.5, 7.5],
+    "isStrategic": false
+  },
+  {
+    "iso2": "SN",
+    "iso3": "SEN",
+    "name": "Senegal",
+    "region": "Africa",
+    "subregion": "Sub-Saharan Africa",
+    "capital": "Dakar",
+    "centroid": [-14.5, 14.5],
+    "isStrategic": false
+  },
+  {
+    "iso2": "AO",
+    "iso3": "AGO",
+    "name": "Angola",
+    "region": "Africa",
+    "subregion": "Sub-Saharan Africa",
+    "capital": "Luanda",
+    "centroid": [17.9, -11.2],
+    "isStrategic": false
+  },
+  {
+    "iso2": "MZ",
+    "iso3": "MOZ",
+    "name": "Mozambique",
+    "region": "Africa",
+    "subregion": "Sub-Saharan Africa",
+    "capital": "Maputo",
+    "centroid": [35.5, -18.7],
+    "isStrategic": false
+  },
+  {
+    "iso2": "TZ",
+    "iso3": "TZA",
+    "name": "Tanzania",
+    "region": "Africa",
+    "subregion": "Sub-Saharan Africa",
+    "capital": "Dodoma",
+    "centroid": [34.9, -6.4],
+    "isStrategic": false
+  },
+  {
+    "iso2": "UG",
+    "iso3": "UGA",
+    "name": "Uganda",
+    "region": "Africa",
+    "subregion": "Sub-Saharan Africa",
+    "capital": "Kampala",
+    "centroid": [32.3, 1.4],
+    "isStrategic": false
+  },
+  {
+    "iso2": "ZM",
+    "iso3": "ZMB",
+    "name": "Zambia",
+    "region": "Africa",
+    "subregion": "Sub-Saharan Africa",
+    "capital": "Lusaka",
+    "centroid": [27.8, -13.1],
+    "isStrategic": false
+  },
+  {
+    "iso2": "ZW",
+    "iso3": "ZWE",
+    "name": "Zimbabwe",
+    "region": "Africa",
+    "subregion": "Sub-Saharan Africa",
+    "capital": "Harare",
+    "centroid": [29.8, -19.0],
+    "isStrategic": false
+  },
+  {
+    "iso2": "CD",
+    "iso3": "COD",
+    "name": "Democratic Republic of the Congo",
+    "region": "Africa",
+    "subregion": "Sub-Saharan Africa",
+    "capital": "Kinshasa",
+    "centroid": [23.6, -2.9],
+    "isStrategic": false
+  },
+  {
+    "iso2": "CM",
+    "iso3": "CMR",
+    "name": "Cameroon",
+    "region": "Africa",
+    "subregion": "Sub-Saharan Africa",
+    "capital": "Yaoundé",
+    "centroid": [12.4, 5.7],
+    "isStrategic": false
+  },
+  {
+    "iso2": "SO",
+    "iso3": "SOM",
+    "name": "Somalia",
+    "region": "Africa",
+    "subregion": "Sub-Saharan Africa",
+    "capital": "Mogadishu",
+    "centroid": [46.2, 5.2],
+    "isStrategic": false
+  },
+  {
+    "iso2": "AU",
+    "iso3": "AUS",
+    "name": "Australia",
+    "region": "Oceania",
+    "subregion": "Australia and New Zealand",
+    "capital": "Canberra",
+    "centroid": [134.0, -25.0],
+    "isStrategic": true,
+    "profile": {
+      "summary": "Australia is a major exporter of minerals and energy, deeply integrated into Asian supply chains, particularly with China, while maintaining a close security alliance with the United States and United Kingdom through AUKUS. It plays an active role in Indo-Pacific security architecture, including the Quad, amid rising strategic competition with China. Australia's economy is heavily weighted toward resource extraction and agricultural exports.",
+      "relationships": ["AUKUS partner", "Quad member", "Major trading partner of China", "Alliance with United States", "G20 member"],
+      "sectors": ["energy", "defence", "agriculture", "banking"]
+    }
+  },
+  {
+    "iso2": "NZ",
+    "iso3": "NZL",
+    "name": "New Zealand",
+    "region": "Oceania",
+    "subregion": "Australia and New Zealand",
+    "capital": "Wellington",
+    "centroid": [172.0, -41.5],
+    "isStrategic": false
+  },
+  {
+    "iso2": "PG",
+    "iso3": "PNG",
+    "name": "Papua New Guinea",
+    "region": "Oceania",
+    "subregion": "Melanesia",
+    "capital": "Port Moresby",
+    "centroid": [144.0, -6.3],
+    "isStrategic": false
+  },
+  {
+    "iso2": "FJ",
+    "iso3": "FJI",
+    "name": "Fiji",
+    "region": "Oceania",
+    "subregion": "Melanesia",
+    "capital": "Suva",
+    "centroid": [178.0, -17.8],
+    "isStrategic": false
+  }
+]
