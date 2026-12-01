@@ -2,80 +2,93 @@
 
 ## Stack
 
-Next.js 16 (App Router) + TypeScript (strict) + Tailwind CSS v4 + Recharts + react-simple-maps.
-No database, no auth, no environment variables. All user persistence (watchlists, research
-notes) lives in `localStorage` via `lib/storage/useLocalStorage.ts`.
+Vite + React 19 + TypeScript (strict) + react-router-dom (`HashRouter`) + Tailwind CSS v4 +
+Recharts + react-simple-maps. No backend server, no database, no auth, no environment
+variables. The entire app is a static bundle served from `dist/` — every page is a client
+component, and all data fetching (intelligence feed, indicators, market quotes) happens
+directly in the browser. All user persistence (watchlists, research notes) lives in
+`localStorage` via `src/lib/storage/useLocalStorage.ts`.
 
 ## Layout
 
 ```
-app/
-  layout.tsx                    root shell — sidebar nav (desktop) / bottom nav (mobile), top search
-  page.tsx                      redirects to /dashboard
-  dashboard/page.tsx            Global Command Center
-  events/page.tsx               Global Events board (filters, search)
-  events/[id]/page.tsx          Event Intelligence detail
-  map/page.tsx                  Interactive Global Map
-  countries/page.tsx            country directory
-  countries/[id]/page.tsx       Country Intelligence (generic, data-driven by iso3)
-  sectors/page.tsx              sector directory
-  sectors/[slug]/page.tsx       Sector Intelligence
-  companies/page.tsx            company directory
-  companies/[id]/page.tsx       Company Intelligence (by ticker)
-  markets/page.tsx              Market Intelligence
-  watchlists/page.tsx           localStorage-backed saved items
-  research/page.tsx             localStorage-backed notes workspace
-  briefings/page.tsx            Daily Briefing, generated from the current event feed
-  api/
-    events/route.ts             merged GDELT+RSS feed run through the intelligence pipeline
-    events/[id]/route.ts        single event + related events
-    indicators/[countryCode]/route.ts   World Bank (+ FRED for US) indicators
-    markets/quote/route.ts      Stooq quote proxy
-    markets/history/route.ts    Stooq history proxy
+index.html                      Vite entry point — Google Fonts links, mounts #root
+src/
+  main.tsx                       renders <App /> inside <HashRouter>
+  App.tsx                        root layout (sidebar/top search/mobile nav) + <Routes> table
+  pages/
+    DashboardPage.tsx            Global Command Center
+    EventsPage.tsx               Global Events board (filters, search via useSearchParams)
+    EventDetailPage.tsx          Event Intelligence detail (useParams)
+    MapPage.tsx                  Interactive Global Map
+    CountriesPage.tsx            country directory (static, no fetch)
+    CountryDetailPage.tsx        Country Intelligence (generic, data-driven by iso3)
+    SectorsPage.tsx               sector directory (static, no fetch)
+    SectorDetailPage.tsx          Sector Intelligence
+    CompaniesPage.tsx             company directory (static, no fetch)
+    CompanyDetailPage.tsx         Company Intelligence (by ticker)
+    MarketsPage.tsx                Market Intelligence
+    WatchlistsPage.tsx             localStorage-backed saved items
+    ResearchPage.tsx               localStorage-backed notes workspace
+    BriefingsPage.tsx              Daily Briefing, generated from the current event feed
 
-lib/
-  adapters/            one module per external source (gdelt, rss, worldbank, fred, stooq),
-                        each returning a common SourceRecord envelope with explicit freshness
-  adapters/cache.ts     shared in-memory TTL cache used by every adapter
-  intelligence/
-    pipeline.ts         orchestrates raw articles -> classification -> interpretation ->
-                        company exposure -> dedupe -> scoring -> IntelEvent
-    labels.ts           category label constants (kept separate from pipeline.ts so client
-                        components can import labels without pulling in server-only adapters)
-  data/                 static reference datasets: countries, sectors, companies
-  storage/              localStorage-backed hooks (useSavedItems, useResearchNotes, useLocalStorage)
-  types.ts              shared domain types
+  lib/
+    useAsync.ts           generic {data, loading, error} hook — every page that used to be a
+                           Next.js async Server Component now fetches client-side through this
+    adapters/              one module per external source (gdelt, rss, worldbank, fred, stooq),
+                           each returning a common SourceRecord envelope with explicit freshness.
+                           Called directly from the browser — no proxy, no server hop.
+    adapters/cache.ts       shared in-memory TTL cache used by every adapter
+    intelligence/
+      pipeline.ts           orchestrates raw articles -> classification -> interpretation ->
+                            company exposure -> dedupe -> scoring -> IntelEvent
+      labels.ts              category label constants
+    data/                   static reference datasets: countries, sectors, companies
+    storage/                localStorage-backed hooks (useSavedItems, useResearchNotes, useLocalStorage)
+    types.ts                shared domain types
 
-components/
-  layout/                sidebar, mobile nav, search
-  intel/                 EventCard, CategoryBadge, SaveButton, FreshnessTag, MarketQuoteCard,
-                         CountryDirectory, CompanyDirectory, EventsBoard, MarketsBoard
-  charts/                IndicatorChart, PriceChart (Recharts)
-  map/                   WorldMap (react-simple-maps)
+  components/
+    layout/                 Sidebar, MobileNav, TopSearch (react-router-dom Link/useNavigate)
+    intel/                  EventCard, CategoryBadge, SaveButton, FreshnessTag, MarketQuoteCard,
+                            CountryDirectory, CompanyDirectory, EventsBoard, MarketsBoard
+    charts/                 IndicatorChart, PriceChart (Recharts)
+    map/                    WorldMap (react-simple-maps; geography URL resolved via
+                            import.meta.env.BASE_URL so it works under the /intelradar/ subpath)
+
+public/
+  world-110m.json           bundled world map geometry, served as a static asset
 ```
 
-### Why generic `[id]`/`[slug]` routes
+### Why generic `:id`/`:slug` routes
 
 Countries, sectors, and companies are config-driven (static JSON/TS tables), not one file per
-entity. Every country in `data/countries.json` automatically gets a profile page; ~25
+entity. Every country in `lib/data/countries.ts` automatically gets a profile page; ~25
 strategically-relevant countries get curated context (summary, relationships, related
 sectors) layered on top of the same template. Sectors (8, fixed) and companies (~45, curated)
 follow the same pattern.
 
 ## Data flow for a page load
 
-1. A server component (e.g. `app/events/page.tsx`) calls `buildEventFeed()` directly — not via
-   a self-fetch to its own API route, which would add a pointless network hop during SSR.
+1. A page component (e.g. `src/pages/EventsPage.tsx`) calls `buildEventFeed()` through the
+   `useAsync` hook on mount — there is no server to run this ahead of render, so it happens
+   client-side with an explicit `loading` state instead.
 2. `buildEventFeed()` calls the GDELT and RSS adapters in parallel, merges their raw articles,
    and feeds them through the intelligence pipeline (classification, interpretation, company
    exposure, dedupe, scoring).
-3. Each adapter independently wraps its fetch in a try/catch; on failure it returns a
-   `SourceRecord` with `freshness: "unavailable"` and a human-readable `note`, never a thrown
-   error that would take down the page. The pipeline runs on whatever sources succeeded.
-4. The resulting `{ events, sources }` is passed to a client component for interactive
-   filtering (`EventsBoard`) or rendered directly for static detail views.
-5. `app/api/*` route handlers exist for the same data (used by client-side fetches, e.g.
-   `MarketsBoard`'s on-demand company lookup) and share the exact same adapter/pipeline code.
+3. Each adapter independently wraps its `fetch()` in a try/catch; on failure — including a
+   browser CORS rejection — it returns a `SourceRecord` with `freshness: "unavailable"` and a
+   human-readable `note`, never a thrown error that would take down the page. The pipeline runs
+   on whatever sources succeeded.
+4. The resulting `{ events, sources }` is handed to the page for rendering, with per-source
+   freshness chips shown via `FreshnessTag`.
+
+There is no API layer and no proxy: every adapter fetches its source directly from the
+visitor's browser. Sources that send permissive CORS headers (GDELT, World Bank) work live from
+any origin, including a GitHub Pages subpath. Sources that don't (RSS feeds, Stooq, FRED's CSV
+endpoint) will have their `fetch()` call rejected by the browser when the site is hosted
+cross-origin from them — this is caught by the adapter's existing try/catch and surfaces as a
+normal "Unavailable" freshness state, the same UI used for any other source outage. See
+`DATA_SOURCES.md` for which sources fall into which bucket.
 
 ## The rule-based intelligence engine
 
@@ -102,13 +115,13 @@ A "Methodology" section is included on every event detail page describing this p
 Every adapter and every market-data call site follows the same contract: return a value *or*
 return an explicit "unavailable" envelope — never throw past the adapter boundary, never
 fabricate a plausible-looking value. `components/intel/FreshnessTag.tsx` renders the resulting
-`live` / `cached` / `stale` / `unavailable` state consistently everywhere it appears. This is
-why, for example, an unlisted company's page shows a clean "not publicly listed" quote card
-instead of a failed fetch or a blank space.
+`live` / `cached` / `stale` / `unavailable` state consistently everywhere it appears. This
+contract is what makes the no-proxy GitHub Pages deployment honest: CORS-blocked sources simply
+report themselves as unavailable rather than silently vanishing or crashing a page.
 
 ## Design system
 
-Tailwind v4 theme tokens (`app/globals.css`, `@theme inline`): deep navy/charcoal backgrounds
+Tailwind v4 theme tokens (`src/globals.css`, `@theme inline`): deep navy/charcoal backgrounds
 (`--color-base-*`), muted text tones (`--color-ink-*`), and a restrained signal palette
 (`--color-signal-{cyan,blue,amber,red,green}`) used consistently for accents, links, and status
 states. `font-display` (serif) for headlines, `font-data` (mono) for numbers/timestamps/tickers.
